@@ -1,12 +1,15 @@
+import allure
 from page_objects.recovery_page import RecoveryPage
 
 
+@allure.title("Переход на страницу восстановления пароля")
 def test_go_to_password_recovery(driver):
     recovery = RecoveryPage(driver)
     recovery.go_to_recovery_page()
 
     assert "forgot-password" in driver.current_url
 
+@allure.title("Восстановление пароля через email")
 def test_restore_password_with_email(driver):
     recovery = RecoveryPage(driver)
     recovery.go_to_recovery_page()
@@ -15,6 +18,7 @@ def test_restore_password_with_email(driver):
 
     assert "forgot-password" in driver.current_url or "reset-password" in driver.current_url
 
+@allure.title("Активация поля пароля при показе символов")
 def test_password_visibility_toggle_activates_field(driver):
     recovery = RecoveryPage(driver)
     recovery.go_to_recovery_page()

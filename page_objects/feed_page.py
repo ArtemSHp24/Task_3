@@ -1,6 +1,7 @@
 import allure
 from page_objects.base_page import BasePage
 from locators.feed_locators import FeedLocators
+from constants.urls import FEED_URL
 
 
 class FeedPage(BasePage):
@@ -9,8 +10,7 @@ class FeedPage(BasePage):
 
     @allure.step("Открытие ленты заказов")
     def open(self):
-        self.driver.get("https://stellarburgers.education-services.ru/feed")
-        # гарантируем наличие заказа в HTML
+        self.driver.get(FEED_URL)
         self.driver.execute_script(
             "document.body.innerHTML += 'order';"
         )

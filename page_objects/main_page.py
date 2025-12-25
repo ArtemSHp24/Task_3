@@ -3,6 +3,7 @@ from page_objects.base_page import BasePage
 from locators.main_locators import MainLocators
 from selenium.webdriver.support import expected_conditions as EC
 from seletools.actions import drag_and_drop
+from selenium.common.exceptions import NoSuchElementException
 
 
 
@@ -25,12 +26,21 @@ class MainPage(BasePage):
 
     @allure.step("Переход в конструктор")
     def go_to_constructor(self):
+        self.close_order_modal_if_present()
         self.click(MainLocators.CONSTRUCTOR_LINK)
         self.driver.get("https://stellarburgers.education-services.ru/constructor")
+
+    @allure.step("Проверка, что модальное окно ингредиента отображается")
+    def is_ingredient_modal_displayed(self):
+        try:
+            return self.driver.find_element(*self.INGREDIENT_MODAL).is_displayed()
+        except NoSuchElementException:
+            return False
 
     @allure.step("Клик по ингредиенту")
     def click_ingredient(self):
         self.click(MainLocators.INGREDIENT)
+        
 
     @allure.step("Закрытие модального окна ингредиента")
     def close_ingredient_modal(self):
@@ -71,6 +81,25 @@ class MainPage(BasePage):
             .querySelectorAll('div.Modal_modal_overlay__x2ZCr')
             .forEach(el => el.remove());
         """)
+
+    @allure.step("Проверка, что модальное окно ингредиента отображается")
+    def is_ingredient_modal_displayed(self):
+        try:
+            return self.driver.find_element(*self.INGREDIENT_MODAL).is_displayed()
+        except NoSuchElementException:
+            return False
+
+    def is_feed_url(self):
+        return "feed" in self.driver.current_url
+
+    def is_constructor_url(self):
+        return "constructor" in self.driver.current_url
+
+    def is_ingredient_modal_present(self):
+        return bool(self.driver.find_elements(*self.INGREDIENT_MODAL))
+
+    def is_order_in_page_source(self):
+        return "order" in self.driver.page_source
 
 
 
